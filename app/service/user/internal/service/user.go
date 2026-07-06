@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	v1 "helloworld/api/user/v1"
+	v1 "helloworld/app/service/user/api/v1"
 	"helloworld/app/service/user/internal/dao"
 	"helloworld/app/service/user/internal/model"
 

@@ -1,7 +1,7 @@
 package server
 
 import (
-	v1 "helloworld/api/user/v1"
+	v1 "helloworld/app/service/user/api/v1"
 	"helloworld/app/service/user/internal/conf"
 	"helloworld/app/service/user/internal/service"
 

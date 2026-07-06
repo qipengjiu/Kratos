@@ -1,7 +1,7 @@
 package service
 
 import (
-	v1 "helloworld/api/user/v1"
+	v1 "helloworld/app/service/user/api/v1"
 
 	"github.com/google/wire"
 )

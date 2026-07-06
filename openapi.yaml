@@ -24,7 +24,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/user.v1.SayHelloReply'
+                                $ref: '#/components/schemas/helloworld.service.user.v1.SayHelloReply'
     /v1/users:
         get:
             tags:
@@ -36,7 +36,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/user.v1.GetUsersResponse'
+                                $ref: '#/components/schemas/helloworld.service.user.v1.GetUsersResponse'
         post:
             tags:
                 - UserService
@@ -45,7 +45,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/user.v1.CreateUserRequest'
+                            $ref: '#/components/schemas/helloworld.service.user.v1.CreateUserRequest'
                 required: true
             responses:
                 "200":
@@ -53,7 +53,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/user.v1.GetUserReply'
+                                $ref: '#/components/schemas/helloworld.service.user.v1.GetUserReply'
     /v1/users/{id}:
         get:
             tags:
@@ -72,7 +72,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/user.v1.GetUserReply'
+                                $ref: '#/components/schemas/helloworld.service.user.v1.GetUserReply'
         put:
             tags:
                 - UserService
@@ -87,7 +87,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/user.v1.UpdateUserRequest'
+                            $ref: '#/components/schemas/helloworld.service.user.v1.UpdateUserRequest'
                 required: true
             responses:
                 "200":
@@ -95,7 +95,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/user.v1.GetUserReply'
+                                $ref: '#/components/schemas/helloworld.service.user.v1.GetUserReply'
         delete:
             tags:
                 - UserService
@@ -112,20 +112,20 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/user.v1.DeleteUserReply'
+                                $ref: '#/components/schemas/helloworld.service.user.v1.DeleteUserReply'
 components:
     schemas:
-        user.v1.CreateUserRequest:
+        helloworld.service.user.v1.CreateUserRequest:
             type: object
             properties:
                 username:
                     type: string
                 email:
                     type: string
-        user.v1.DeleteUserReply:
+        helloworld.service.user.v1.DeleteUserReply:
             type: object
             properties: {}
-        user.v1.GetUserReply:
+        helloworld.service.user.v1.GetUserReply:
             type: object
             properties:
                 id:
@@ -135,19 +135,19 @@ components:
                 email:
                     type: string
             description: 3. 定义返回结果 (Reply)
-        user.v1.GetUsersResponse:
+        helloworld.service.user.v1.GetUsersResponse:
             type: object
             properties:
                 items:
                     type: array
                     items:
-                        $ref: '#/components/schemas/user.v1.GetUserReply'
-        user.v1.SayHelloReply:
+                        $ref: '#/components/schemas/helloworld.service.user.v1.GetUserReply'
+        helloworld.service.user.v1.SayHelloReply:
             type: object
             properties:
                 message:
                     type: string
-        user.v1.UpdateUserRequest:
+        helloworld.service.user.v1.UpdateUserRequest:
             type: object
             properties:
                 id:

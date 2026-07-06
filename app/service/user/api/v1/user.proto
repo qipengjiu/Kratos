@@ -1,14 +1,14 @@
 syntax = "proto3";
 
 // 定义包名
-package user.v1;
+package helloworld.service.user.v1;
 
 // 引入 Google 的 HTTP 注解，用于生成 HTTP 路由
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 
 // 定义 Go 代码生成的路径，这里的 "helloworld" 是你的项目模块名
-option go_package = "helloworld/api/user/v1;v1";
+option go_package = "helloworld/app/service/user/api/v1;v1";
 
 // 1. 定义服务 (Service)
 service UserService {
