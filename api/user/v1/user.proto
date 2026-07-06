@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+// 定义包名
+package user.v1;
+
+// 引入 Google 的 HTTP 注解，用于生成 HTTP 路由
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+// 定义 Go 代码生成的路径，这里的 "helloworld" 是你的项目模块名
+option go_package = "helloworld/api/user/v1;v1";
+
+// 1. 定义服务 (Service)
+service UserService {
+
+  rpc SayHello (SayHelloRequest) returns (SayHelloReply) {
+    option (google.api.http) = {
+      // 这里的 {name} 会自动映射到 SayHelloRequest 的 name 字段
+      get: "/v1/hello/{name}"
+    };
+  }
+
+  // 定义一个获取用户信息的方法
+  rpc GetUser (GetUserRequest) returns (GetUserReply) {
+    // 绑定 HTTP 路由
+    option (google.api.http) = {
+      get: "/v1/users/{id}"
+    };
+  }
+
+  rpc ListUsers (google.protobuf.Empty) returns (GetUsersResponse) {
+    option (google.api.http) = { get: "/v1/users" };
+  }
+
+  rpc CreateUser (CreateUserRequest) returns (GetUserReply) {
+    option (google.api.http) = {
+      post: "/v1/users"
+      body: "*"
+    };
+  }
+
+  rpc UpdateUser (UpdateUserRequest) returns (GetUserReply) {
+    option (google.api.http) = {
+      put: "/v1/users/{id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserReply) {
+    option (google.api.http) = {
+      delete: "/v1/users/{id}"
+    };
+  }
+
+}
+
+// 2. 定义请求参数 (Request)
+message GetUserRequest {
+  int64 id = 1;
+}
+
+// 3. 定义返回结果 (Reply)
+message GetUserReply {
+  int64 id = 1;
+  string username = 2;
+  string email = 3;
+}
+
+
+message SayHelloRequest {
+  string name = 1;
+}
+
+message SayHelloReply {
+  string message = 1;
+}
+
+message GetUsersResponse {
+  repeated GetUserReply items = 1;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string email = 2;
+}
+
+message UpdateUserRequest {
+  int64 id = 1;
+  string username = 2;
+  string email = 3;
+}
+
+message DeleteUserRequest {
+  int64 id = 1;
+}
+
+message DeleteUserReply {
+}

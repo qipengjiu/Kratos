@@ -1,0 +1,19 @@
+server:
+  http:
+    network: tcp
+    addr: 0.0.0.0:8000
+    timeout: 10s
+  grpc:
+    network: tcp
+    addr: 0.0.0.0:9000
+    timeout: 10s
+
+data:
+  database:
+    driver: ""
+    source: ""
+  redis:
+    network: tcp
+    addr: 127.0.0.1:6379
+    read_timeout: 0.5s
+    write_timeout: 0.5s
